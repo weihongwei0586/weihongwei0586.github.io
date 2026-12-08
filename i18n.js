@@ -3,6 +3,8 @@ const portfolioCopy = {
   "zh": {
     "page.title": "魏宏伟 — Android · 跨端 · AI 工程实践",
     "skip": "跳转到主要内容",
+    "map.title": "项目导航",
+    "map.open": "查看项目",
     "nav.projects": "精选项目",
     "nav.about": "关于我",
     "nav.experience": "工作经历",
@@ -139,6 +141,8 @@ const portfolioCopy = {
   "en": {
     "page.title": "Hongwei Wei — Android · Cross-platform · AI Engineering",
     "skip": "Skip to main content",
+    "map.title": "Project map",
+    "map.open": "View project",
     "nav.projects": "Projects",
     "nav.about": "About",
     "nav.experience": "Experience",
