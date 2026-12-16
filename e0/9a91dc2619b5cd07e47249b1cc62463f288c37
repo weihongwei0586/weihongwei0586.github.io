@@ -1,0 +1,21 @@
+app.js
+  s_7d90ccbe525dd5::t_25bc1527e84ad3 4-5,28,51,73
+i18n.js
+  s_7d90ccbe525dd5::t_f640d624638e9e 244-245,267-268,291,313-314
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.8-2612152207.149",
+  "base_commit_sha": "e09a91dc2619b5cd07e47249b1cc62463f288c37",
+  "prompts": {},
+  "sessions": {
+    "s_7d90ccbe525dd5": {
+      "agent_id": {
+        "tool": "codex",
+        "id": "01a24b8b-2439-7970-8b87-e00e57d8f34d",
+        "model": "gpt-6.3-astra"
+      },
+      "human_author": "weihongwei <weihongwei@didiglobal.com>"
+    }
+  }
+}
