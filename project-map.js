@@ -23,6 +23,10 @@
       color: '#85caff',
       points: [start, [185, 287], junction, [206, 170], [273, 130], [263, 86]],
     },
+    mona: {
+      color: '#ffc582',
+      points: [start, [185, 287], [260, 331], [320, 338], [374, 308], [423, 354]],
+    },
   };
   let activeRoute = 'android';
   let routeFrame = 0;
