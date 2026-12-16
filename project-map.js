@@ -8,30 +8,50 @@
   const motion = matchMedia('(prefers-reduced-motion: reduce)');
   const mapWidth = 680;
   const mapHeight = 410;
-  const start = [104, 316];
-  const junction = [229, 229];
+  // Maintain a separate street layout for narrow panels. Buttons and lines share the same endpoints.
+  const start = [48, 366];
+  const west = [178, 223];
+  const center = [331, 210];
+  const east = [481, 219];
+  const trunk = [start, [88, 323], [157, 295], west];
+  const cross = [...trunk, [239, 202], center];
   const routes = {
-    android: {
-      color: '#7af5dc',
-      points: [start, [185, 287], junction, [293, 252], [363, 199], [415, 130], [475, 155], [543, 98]],
-    },
-    harmony: {
-      color: '#c9adff',
-      points: [start, [185, 287], junction, [293, 252], [363, 199], [415, 247], [479, 256], [544, 223]],
-    },
-    react: {
-      color: '#85caff',
-      points: [start, [185, 287], junction, [206, 170], [273, 130], [263, 86]],
-    },
-    mona: {
-      color: '#ffc582',
-      points: [start, [185, 287], [260, 331], [320, 338], [374, 308], [423, 354]],
-    },
-    charging: {
-      color: '#b3ed87',
-      points: [start, [130, 279], [173, 225], [146, 182]],
-    },
+    android:    { color: '#7af5dc', points: [...trunk, [153, 171], [92, 127], [116, 86]] },
+    harmony:    { color: '#c9adff', points: [...cross, [361, 168], [312, 109], [331, 80]] },
+    react:      { color: '#85caff', points: [...cross, [388, 158], [433, 115], [505, 124], [561, 92]] },
+    mona:       { color: '#ffc582', points: [...trunk, [222, 178]] },
+    charging:   { color: '#b3ed87', points: [...cross, [388, 158], [451, 180]] },
+    hongkong:   { color: '#ffac9f', points: [start, [88, 323], [119, 268]] },
+    bus:        { color: '#f7d579', points: [...trunk, [239, 258], [296, 241], [331, 271]] },
+    enterprise: { color: '#a6bfff', points: [...cross, [402, 234], east, [531, 288], [559, 264]] },
+    hitch:      { color: '#72dfef', points: [start, [88, 323], [157, 295], [222, 338], [210, 371]] },
+    ground:     { color: '#efacf8', points: [start, [88, 323], [157, 295], [222, 338], [319, 329], [378, 297], [466, 368]] },
   };
+
+  // The narrow layout follows a central street with five pairs of stops.
+  const narrowStops = {
+    android: [156, 61], harmony: [500, 72], react: [175, 144], mona: [517, 152],
+    charging: [151, 224], hongkong: [495, 232], bus: [170, 305], enterprise: [508, 312],
+    hitch: [153, 383], ground: [497, 389],
+  };
+  const spine = [[334, 389], [346, 316], [324, 278], [348, 232], [320, 190], [348, 152], [318, 115], [335, 72]];
+  function placeStops(narrow) {
+    stops.forEach(button => {
+      const name = button.dataset.route;
+      const route = routes[name];
+      const stop = narrowStops[name];
+      if (narrow) {
+        const branch = spine.findIndex(([, y]) => y <= stop[1] + 14);
+        route.path = [...spine.slice(0, branch + 1), stop];
+      } else {
+        route.path = route.points;
+      }
+      const [x, y] = route.path.at(-1);
+      button.style.setProperty('--stop-x', x / mapWidth * 100 + '%');
+      button.style.setProperty('--stop-y', y / mapHeight * 100 + '%');
+      button.style.setProperty('--route-color', route.color);
+    });
+  }
   let activeRoute = 'android';
   let routeFrame = 0;
 
@@ -139,12 +159,12 @@
     context.strokeStyle = '#7a9db4a0';
     Object.entries(routes).forEach(([name, route]) => {
       if (name === activeRoute) return;
-      trace(context, route.points);
+      trace(context, route.path);
       context.stroke();
     });
     context.setLineDash([]);
     const route = routes[activeRoute];
-    trace(context, route.points);
+    trace(context, route.path);
     context.lineWidth = 15;
     context.strokeStyle = route.color + '23';
     context.stroke();
@@ -156,16 +176,16 @@
     context.stroke();
 
     context.beginPath();
-    context.arc(...start, 12, 0, Math.PI * 2);
+    context.arc(...route.path[0], 12, 0, Math.PI * 2);
     context.fillStyle = route.color + '30';
     context.fill();
     context.beginPath();
-    context.arc(...start, 5, 0, Math.PI * 2);
+    context.arc(...route.path[0], 5, 0, Math.PI * 2);
     context.fillStyle = '#edfbff';
     context.fill();
 
     if (tracer === undefined) return;
-    const [x, y] = pointAlong(route.points, tracer);
+    const [x, y] = pointAlong(route.path, tracer);
     context.beginPath();
     context.arc(x, y, 7, 0, Math.PI * 2);
     context.fillStyle = route.color + '65';
@@ -179,6 +199,7 @@
   function resizeMap() {
     const { width, height } = canvas.getBoundingClientRect();
     if (!width || !height) return;
+    placeStops(width < 430);
     const density = Math.min(devicePixelRatio || 1, 2);
     canvas.width = Math.round(width * density);
     canvas.height = Math.round(height * density);
@@ -211,10 +232,6 @@
 
   stops.forEach(button => {
     const { route } = button.dataset;
-    const [x, y] = routes[route].points.at(-1);
-    button.style.setProperty('--stop-x', x / mapWidth * 100 + '%');
-    button.style.setProperty('--stop-y', y / mapHeight * 100 + '%');
-    button.style.setProperty('--route-color', routes[route].color);
     button.addEventListener('click', () => {
       activeRoute = route;
       map.style.setProperty('--active-route', routes[route].color);
@@ -226,6 +243,7 @@
       animateRoute();
     });
   });
+  placeStops(canvas.getBoundingClientRect().width < 430);
   map.classList.add('map-ready');
   if (context && backgroundContext) {
     resizeMap();

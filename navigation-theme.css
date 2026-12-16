@@ -606,9 +606,6 @@ dialog h2 { text-wrap: balance; }
   .dialog-eyebrow { font-size: .775rem; }
 }
 @media (max-width: 460px) {
-  .filters { display: grid; grid-template-columns: repeat(6, minmax(0, 1fr)); }
-  .project-toolbar .filter { grid-column: span 2; padding-inline: 2px; }
-  .project-toolbar .filter:nth-last-child(-n+2) { grid-column: span 3; }
   .project-card .project-info { position: relative; }
   .project-card .project-meta { padding-right: 42px; min-height: 32px; }
   .project-card .project-arrow { position: absolute; top: 14px; right: 16px; margin: 0; }
@@ -650,7 +647,6 @@ dialog h2 { text-wrap: balance; }
 .career-content p[data-i18n="career.integration"] { margin-top: .85rem; }
 @media (max-width: 540px) {
   .project-card .charging-visual { min-height: 268px; height: auto; }
-  .route-stop[data-route="charging"] > span { font-size: .75rem; }
   .filters { gap: 8px; }
   .project-meta { flex-wrap: wrap; row-gap: 5px; }
 }
@@ -796,3 +792,160 @@ dialog h2 { text-wrap: balance; }
   position: relative;
 }
 .mona-energy i::after { content: ""; position: absolute; inset: 18% -3px 18% auto; width: 2px; background: #d6dddd; }
+
+/* Ten destinations. Use the panel width, since the map also sits in a split hero. */
+.project-map { container-type: inline-size; }
+.dialog-content p { overflow-wrap: anywhere; }
+.route-viewport { min-height: 318px; }
+.route-stop > span { font-size: .875rem; padding: 5px 9px; }
+@container (width < 430px) {
+  .route-viewport { min-height: 380px; }
+  .route-stop > span { padding: 5px 7px; font-size: .8125rem; }
+}
+
+/* Keep each project directly accessible, including on touch screens. */
+.project-toolbar .filters {
+  display: grid;
+  width: 100%;
+  gap: 8px;
+  grid-template-columns: .85fr repeat(5, minmax(0, 1fr));
+  align-items: stretch;
+}
+.project-toolbar .filter {
+  padding: 9px 6px;
+  line-height: 1.35;
+  font-size: .875rem;
+  white-space: normal;
+}
+.project-toolbar .filter:first-child { grid-row: span 2; }
+@media (max-width: 900px) {
+  .project-toolbar .filters { grid-template-columns: repeat(5, minmax(0, 1fr)); }
+  .project-toolbar .filter:first-child { grid-row: auto; grid-column: 1 / -1; }
+}
+@media (max-width: 680px) {
+  .project-toolbar .filters { grid-template-columns: repeat(6, minmax(0, 1fr)); gap: 6px; }
+  .project-toolbar .filter, .project-toolbar .filter:first-child { grid-column: span 2; }
+  .project-toolbar .filter:nth-last-child(-n+2) { grid-column: span 3; }
+}
+@media (max-width: 410px) {
+  .project-toolbar .filter { font-size: .8125rem; padding-inline: 2px; }
+}
+@media (max-width: 350px) {
+  html[lang="en"] .project-toolbar .filter { font-size: .75rem; }
+}
+.project-card[data-category="hongkong"] { --project-color: #ffac9f; }
+.project-card[data-category="bus"] { --project-color: #f7d579; }
+.project-card[data-category="enterprise"] { --project-color: #a6bfff; }
+.project-card[data-category="hitch"] { --project-color: #72dfef; }
+.project-card[data-category="ground"] { --project-color: #efacf8; }
+.service-case .project-meta { flex-wrap: wrap; row-gap: 5px; }
+.service-case .project-meta > span:first-child {
+  font: 650 .9375rem/1.5 var(--sans);
+  letter-spacing: 0;
+  text-transform: none;
+}
+.service-case .project-meta span + span { color: var(--muted); }
+.service-case .service-scene {
+  display: grid;
+  place-items: center;
+  position: relative;
+  color: var(--project-color);
+  background:
+    radial-gradient(ellipse at 60% 36%, color-mix(in srgb, currentColor 10%, transparent), transparent 75%),
+    #0c1a29;
+}
+.scene-art {
+  width: 100%;
+  height: 100%;
+  position: absolute;
+  inset: 0;
+}
+.scene-art .path-line {
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 5;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+.scene-art .minor-line { stroke-width: 3; stroke-dasharray: 7 7; }
+.scene-art .pin { stroke: currentColor; stroke-width: 4; fill: #0c1a29; }
+.scene-art .car { fill: #f4f9ff; stroke: #081727; stroke-width: 1.5; }
+.scene-caption, .scene-key {
+  position: absolute;
+  left: 6%;
+  display: flex;
+  align-items: center;
+  gap: 9px;
+  padding: 7px 12px;
+  border-radius: 7px;
+  border: 1px solid #3b5264;
+  color: #f4f9ff;
+  background: #0b1828f0;
+  font-size: .875rem;
+  line-height: 1.45;
+  font-weight: 550;
+}
+.scene-caption { top: 9%; }
+.scene-key { bottom: 9%; right: 6%; left: auto; }
+.scene-caption::before, .scene-key::before {
+  content: "";
+  width: 10px;
+  height: 10px;
+  border-radius: 50%;
+  flex: none;
+  background: var(--project-color);
+}
+.scene-key::before { border: 2px solid var(--project-color); background: #0d1b2c; }
+.place-result {
+  position: absolute;
+  left: 9%;
+  top: 13%;
+  display: grid;
+  gap: 6px;
+  padding: 15px 20px;
+  border-radius: 11px;
+  border: 1px solid #405768;
+  background: #0a1726f5;
+  box-shadow: 0 12px 34px #050a144d;
+}
+.place-result span { font: 500 .8125rem/1.35 var(--mono); }
+.place-result strong { color: #fff; font-size: clamp(1.125rem, 1.9vw, 1.5rem); }
+.place-result small { color: #c3d7e9; font-size: 1rem; }
+.stack-art {
+  display: grid;
+  position: relative;
+  width: min(85%, 360px);
+  gap: 18px;
+}
+.stack-art > div {
+  position: relative;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 4px 12px;
+  border: 1px solid #405476;
+  border-radius: 9px;
+  padding: 12px 14px;
+  background: #122338;
+  color: #e5edf7;
+  font-size: .875rem;
+}
+.stack-art > div + div::before {
+  position: absolute;
+  left: 24px;
+  height: 18px;
+  border-left: 2px dotted var(--project-color);
+  content: "";
+  bottom: calc(100% + 1px);
+}
+.stack-art code { color: var(--project-color); font: 500 .875rem var(--mono); }
+.stack-art > div:last-child { border-color: var(--project-color); }
+@media (max-width: 540px) {
+  .service-case .service-scene { height: 262px; min-height: 262px; }
+  .place-result { padding: 9px 12px; top: 9%; left: 6%; gap: 2px; }
+  .scene-caption, .scene-key { font-size: .8125rem; padding: 6px 9px; }
+  .stack-art { gap: 12px; width: 88%; }
+  .stack-art > div { padding: 8px 11px; }
+  .stack-art > div + div::before { height: 12px; }
+}

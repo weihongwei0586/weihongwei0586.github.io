@@ -4,14 +4,14 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <meta name="theme-color" content="#080d16">
-  <meta name="description" content="魏宏伟，滴滴高级 Android 开发工程师。专注多实例导航、跨端 SDK、Mona车机地图及小桔充电等业务的导航接入。" data-i18n-content="page.description">
+  <meta name="description" content="魏宏伟，滴滴高级 Android 开发工程师。地图与导航 SDK、Mona车机、香港司机端、网约公交、客企司机端、顺风车车主、无人车地勤司机端和小桔充电的技术案例。" data-i18n-content="page.description">
   <title data-i18n="page.title">魏宏伟｜地图导航与车载系统</title>
   <link rel="icon" href="./favicon.svg" type="image/svg+xml">
   <link rel="stylesheet" href="./styles.css">
-  <link rel="stylesheet" href="./navigation-theme.css?v=2026121603">
-  <script src="./i18n.js?v=2026121603" defer></script>
-  <script src="./app.js?v=2026121603" defer></script>
-  <script src="./project-map.js?v=2026121603" defer></script>
+  <link rel="stylesheet" href="./navigation-theme.css?v=2026121604">
+  <script src="./i18n.js?v=2026121604" defer></script>
+  <script src="./app.js?v=2026121604" defer></script>
+  <script src="./project-map.js?v=2026121604" defer></script>
 </head>
 <body>
   <a class="skip-link" href="#main" data-i18n="skip">跳转到主要内容</a>
@@ -57,6 +57,11 @@
             <button type="button" class="route-stop" data-route="react" aria-pressed="false" aria-controls="route-react"><span>React Native</span></button>
             <button type="button" class="route-stop" data-route="mona" aria-pressed="false" aria-controls="route-mona"><span data-i18n="mona.label">Mona车机</span></button>
             <button type="button" class="route-stop" data-route="charging" aria-pressed="false" aria-controls="route-charging"><span data-i18n="charging.label">小桔充电</span></button>
+            <button type="button" class="route-stop" data-route="hongkong" aria-pressed="false" aria-controls="route-hongkong"><span data-i18n="hongkong.label">香港司机端</span></button>
+            <button type="button" class="route-stop" data-route="bus" aria-pressed="false" aria-controls="route-bus"><span data-i18n="bus.label">网约公交</span></button>
+            <button type="button" class="route-stop" data-route="enterprise" aria-pressed="false" aria-controls="route-enterprise"><span data-i18n="enterprise.label">客企司机端</span></button>
+            <button type="button" class="route-stop" data-route="hitch" aria-pressed="false" aria-controls="route-hitch"><span data-i18n="hitch.label">顺风车车主</span></button>
+            <button type="button" class="route-stop" data-route="ground" aria-pressed="false" aria-controls="route-ground"><span data-i18n="ground.label">无人车地勤司机端</span></button>
           </div>
         </div>
         <div class="route-footer" aria-live="polite">
@@ -80,16 +85,48 @@
             <span data-i18n="charging.meta">自驾导航 SDK 接入</span>
             <button type="button" aria-haspopup="dialog" data-project="charging" data-i18n="map.open">查看详情</button>
           </div>
+          <div class="route-detail" id="route-hongkong" hidden>
+            <span data-i18n="hongkong.meta">繁中与英文导航</span>
+            <button type="button" aria-haspopup="dialog" data-project="hongkong" data-i18n="map.open">查看详情</button>
+          </div>
+          <div class="route-detail" id="route-bus" hidden>
+            <span data-i18n="bus.meta">多站点导航</span>
+            <button type="button" aria-haspopup="dialog" data-project="bus" data-i18n="map.open">查看详情</button>
+          </div>
+          <div class="route-detail" id="route-enterprise" hidden>
+            <span data-i18n="enterprise.meta">导航兼容性</span>
+            <button type="button" aria-haspopup="dialog" data-project="enterprise" data-i18n="map.open">查看详情</button>
+          </div>
+          <div class="route-detail" id="route-hitch" hidden>
+            <span data-i18n="hitch.meta">拼车选路</span>
+            <button type="button" aria-haspopup="dialog" data-project="hitch" data-i18n="map.open">查看详情</button>
+          </div>
+          <div class="route-detail" id="route-ground" hidden>
+            <span data-i18n="ground.meta">多站点任务导航</span>
+            <button type="button" aria-haspopup="dialog" data-project="ground" data-i18n="map.open">查看详情</button>
+          </div>
         </div>
       </section>
     </section>
 
     <section class="section container" id="projects" aria-labelledby="projects-title">
       <div class="section-heading"><div><h2 id="projects-title" data-i18n="projects.title">代表项目</h2></div></div>
-      <div class="project-toolbar"><div class="filters" role="group" aria-label="按技术方向筛选项目" data-i18n-aria-label="aria.filter"><button class="filter active" data-filter="all" aria-pressed="true" data-i18n="projects.all">全部项目</button><button class="filter" data-filter="android" aria-pressed="false">Android</button><button class="filter" data-filter="harmony" aria-pressed="false">HarmonyOS</button><button class="filter" data-filter="react" aria-pressed="false">React Native</button>
-        <button class="filter" data-filter="mona" aria-pressed="false" data-i18n="mona.label">Mona车机</button>
-        <button class="filter" data-filter="charging" aria-pressed="false" data-i18n="charging.label">小桔充电</button></div></div>
-      <p class="sr-only" id="filter-status" role="status" aria-live="polite">共 5 个项目</p>
+      <div class="project-toolbar">
+        <div class="filters" role="group" aria-label="按平台或业务筛选项目" data-i18n-aria-label="aria.filter">
+          <button class="filter active" data-filter="all" aria-pressed="true" data-i18n="projects.all">全部项目</button>
+          <button class="filter" data-filter="android" aria-pressed="false">Android</button>
+          <button class="filter" data-filter="harmony" aria-pressed="false">HarmonyOS</button>
+          <button class="filter" data-filter="react" aria-pressed="false">React Native</button>
+          <button class="filter" data-filter="mona" aria-pressed="false" data-i18n="mona.label">Mona车机</button>
+          <button class="filter" data-filter="charging" aria-pressed="false" data-i18n="charging.label">小桔充电</button>
+          <button class="filter" data-filter="hongkong" aria-pressed="false" data-i18n="hongkong.label">香港司机端</button>
+          <button class="filter" data-filter="bus" aria-pressed="false" data-i18n="bus.label">网约公交</button>
+          <button class="filter" data-filter="enterprise" aria-pressed="false" data-i18n="enterprise.label">客企司机端</button>
+          <button class="filter" data-filter="hitch" aria-pressed="false" data-i18n="hitch.label">顺风车车主</button>
+          <button class="filter" data-filter="ground" aria-pressed="false" data-i18n="ground.label">无人车地勤司机端</button>
+        </div>
+      </div>
+      <p class="sr-only" id="filter-status" role="status" aria-live="polite">共 10 个项目</p>
       <div class="projects-grid">
         <article class="project-card project-featured" data-category="android">
           <button class="project-open" aria-haspopup="dialog" data-project="android" aria-label="查看 Android 订单改点与司乘碰面案例" data-i18n-aria-label="aria.android">
@@ -186,6 +223,151 @@
             </div>
           </button>
         </article>
+        <article class="project-card service-case project-featured" data-category="hongkong">
+          <button class="project-open" aria-haspopup="dialog" data-project="hongkong" aria-label="查看香港司机端 · 繁体中文与英文导航适配" data-i18n-aria-label="aria.hongkong">
+            <div class="project-visual service-scene" aria-hidden="true">
+              <svg class="scene-art" viewBox="0 0 480 300" fill="none" preserveAspectRatio="xMidYMid slice">
+                <defs>
+                  <pattern id="streets-hk" patternUnits="userSpaceOnUse" width="108" height="72" patternTransform="rotate(-19)">
+                    <path d="M0 0H108V72H0ZM31 0V72M31 42H108M73 0V42" stroke="#415774" stroke-opacity=".45" stroke-width="2"/>
+                    <path d="M4 5H27V68H4ZM35 5H68V37H35ZM77 5H103V37H77ZM35 46H103V68H35Z" fill="#304a60" fill-opacity=".34"/>
+                  </pattern>
+                </defs>
+                <rect width="480" height="300" fill="url(#streets-hk)"/>
+                <path d="M-10 170L67 164L123 146L178 151L219 136L248 154L304 124L326 80L335 82L330 121L374 95L387 101L454 67L484 78V157L444 146L393 165L311 223L271 224L228 212L171 221L124 214L74 250L-10 270Z" fill="#0b304a" stroke="#385770" stroke-width="2"/>
+                <path d="M-12 223Q80 195 167 192T325 159T490 112" stroke="#4b8eaa" stroke-dasharray="3 7"/>
+                <path class="path-line" d="M10 290L119 240L185 255L241 238L275 256L317 241L361 206L350 184L327 174L294 195L249 184"/>
+                <circle cx="249" cy="184" r="24" fill="currentColor" fill-opacity=".15"/>
+                <circle class="pin" cx="249" cy="184" r="7"/>
+                <path d="M249 180Q233 162 233 152A16 16 0 0 1 265 152Q265 162 249 180Z" fill="currentColor"/>
+                <circle cx="249" cy="152" r="5" fill="#11253b"/>
+              </svg>
+              <div class="place-result"><span>zh-HK / en-US</span><strong>中環碼頭</strong><small>Central Piers</small></div>
+              <span class="scene-key" data-i18n="hongkong.key">双语地点检索示意</span>
+            </div>
+            <div class="project-info">
+              <div>
+                <div class="project-meta"><span data-i18n="hongkong.name">香港司机端</span><span data-i18n="hongkong.meta">繁中与英文导航</span></div>
+                <h3 data-i18n="hongkong.title">香港司机端的双语导航 <span>应用内语言切换、地图标记与途经点确认</span></h3>
+                <p data-i18n="hongkong.summary">负责香港司机端地图研发。将宿主应用的语言设置同步给地点检索、行中引导、导航设置和问题上报。应用与手机系统语言不同时，地图组件仍按司机选择的语言加载文案和图标。</p>
+                <div class="tags"><span>Android</span><span>Configuration</span><span>Canvas</span></div>
+              </div>
+              <span class="project-arrow" aria-hidden="true"></span>
+            </div>
+          </button>
+        </article>
+        <article class="project-card service-case" data-category="bus">
+          <button class="project-open" aria-haspopup="dialog" data-project="bus" aria-label="查看网约公交司机端 · 多站点算路与等驾地图" data-i18n-aria-label="aria.bus">
+            <div class="project-visual service-scene" aria-hidden="true">
+              <svg class="scene-art" viewBox="0 0 480 300" fill="none" preserveAspectRatio="xMidYMid slice">
+                <defs>
+                  <pattern id="streets-bus" patternUnits="userSpaceOnUse" width="108" height="72" patternTransform="rotate(26)">
+                    <path d="M0 0H108V72H0ZM31 0V72M31 42H108M73 0V42" stroke="#415774" stroke-opacity=".45" stroke-width="2"/>
+                    <path d="M4 5H27V68H4ZM35 5H68V37H35ZM77 5H103V37H77ZM35 46H103V68H35Z" fill="#304a60" fill-opacity=".34"/>
+                  </pattern>
+                </defs>
+                <rect width="480" height="300" fill="url(#streets-bus)"/>
+                <path d="M73 158L143 81L281 56L403 103L380 191L301 241L151 223Z" fill="currentColor" fill-opacity=".1" stroke="currentColor" stroke-width="2.5" stroke-dasharray="7 5"/>
+                <path class="path-line" d="M108 191L161 164L206 188L285 140L301 105L361 132"/>
+                <g class="pin"><circle cx="161" cy="164" r="7"/><circle cx="285" cy="140" r="7"/><circle cx="361" cy="132" r="7"/></g>
+                <circle cx="232" cy="172" r="24" fill="currentColor" opacity=".2"/>
+                <path class="car" d="M-12 -11L17 0L-12 11L-6 0Z" transform="translate(232 172) rotate(-30)"/>
+              </svg>
+              <span class="scene-caption" data-i18n="bus.visual">运营围栏示意</span>
+              <span class="scene-key" data-i18n="bus.key">站点与车辆位置</span>
+            </div>
+            <div class="project-info">
+              <div>
+                <div class="project-meta"><span data-i18n="bus.name">网约公交司机端</span><span data-i18n="bus.meta">多站点导航</span></div>
+                <h3 data-i18n="bus.title">按站序算路与到站引导 <span>车长参数、站点匹配和等驾视野</span></h3>
+                <p data-i18n="bus.summary">负责网约公交司机端地图研发。算路时传入车长和站点所在道路的 Link ID，分别处理途经站与终点的到达事件。站序变更时保留地图视野，等驾时按乘客与站点的距离筛选位置标记。</p>
+                <div class="tags"><span>Link ID</span><span>Map Overlay</span><span>NDK 26</span></div>
+              </div>
+              <span class="project-arrow" aria-hidden="true"></span>
+            </div>
+          </button>
+        </article>
+        <article class="project-card service-case" data-category="enterprise">
+          <button class="project-open" aria-haspopup="dialog" data-project="enterprise" aria-label="查看客企司机端 · 拼车途经点修复与 Android 兼容性" data-i18n-aria-label="aria.enterprise">
+            <div class="project-visual service-scene" aria-hidden="true">
+              <div class="stack-art">
+                <div><span data-i18n="enterprise.stage0">算路结果提示</span><code>Toast.show()</code></div>
+                <div><span data-i18n="enterprise.stage1">主线程消息</span><code>Handler</code></div>
+                <div><span data-i18n="enterprise.stage2">窗口异常处理</span><code>BadTokenException</code></div>
+              </div>
+            </div>
+            <div class="project-info">
+              <div>
+                <div class="project-meta"><span data-i18n="enterprise.name">客企司机端</span><span data-i18n="enterprise.meta">导航兼容性</span></div>
+                <h3 data-i18n="enterprise.title">拼车途经点与旧机型兼容 <span>导航节点坐标、Toast 窗口异常与依赖管理</span></h3>
+                <p data-i18n="enterprise.summary">修复拼车行程中途经点缺失的问题，统一等驾和行中页面读取导航坐标的逻辑。在 Android 7.1 真机上复现算路完成后的闪退，将问题定位到自定义 Toast 的窗口令牌失效。</p>
+                <div class="tags"><span>Android 7.1</span><span>Handler</span><span>Gradle</span></div>
+              </div>
+              <span class="project-arrow" aria-hidden="true"></span>
+            </div>
+          </button>
+        </article>
+        <article class="project-card service-case" data-category="hitch">
+          <button class="project-open" aria-haspopup="dialog" data-project="hitch" aria-label="查看顺风车车主 · 拼车场景的多路线交互与语音控制" data-i18n-aria-label="aria.hitch">
+            <div class="project-visual service-scene" aria-hidden="true">
+              <svg class="scene-art" viewBox="0 0 480 300" fill="none" preserveAspectRatio="xMidYMid slice">
+                <defs>
+                  <pattern id="streets-hitch" patternUnits="userSpaceOnUse" width="108" height="72" patternTransform="rotate(26)">
+                    <path d="M0 0H108V72H0ZM31 0V72M31 42H108M73 0V42" stroke="#415774" stroke-opacity=".45" stroke-width="2"/>
+                    <path d="M4 5H27V68H4ZM35 5H68V37H35ZM77 5H103V37H77ZM35 46H103V68H35Z" fill="#304a60" fill-opacity=".34"/>
+                  </pattern>
+                </defs>
+                <rect width="480" height="300" fill="url(#streets-hitch)"/>
+                <path d="M82 220L134 191L150 138L206 96L264 116L327 83L380 103M82 220L162 240L216 196L270 207L345 186L380 103" stroke="#7695ae" stroke-width="4" stroke-linejoin="round"/>
+                <path class="path-line" d="M82 220L134 191L161 204L238 150L282 169L310 156L333 113L380 103"/>
+                <circle cx="238" cy="150" r="22" fill="currentColor" opacity=".18"/>
+                <g class="pin"><circle cx="82" cy="220" r="8"/><circle cx="238" cy="150" r="7"/><circle cx="380" cy="103" r="8"/></g>
+              </svg>
+              <span class="scene-caption" data-i18n="hitch.visual">多路线全览示意</span>
+              <span class="scene-key" data-i18n="hitch.key">下一途经点与终点</span>
+            </div>
+            <div class="project-info">
+              <div>
+                <div class="project-meta"><span data-i18n="hitch.name">顺风车车主</span><span data-i18n="hitch.meta">拼车选路</span></div>
+                <h3 data-i18n="hitch.title">拼车选路与多实例导航 <span>折线点击、全览视野和语音播放权</span></h3>
+                <p data-i18n="hitch.summary">修复鸿蒙首次打开选路页时点击路线无响应的问题，让全览视野同时覆盖剩余路线、下一途经点与终点。Android 端按地图实例栈管理导航激活状态，避免被覆盖的页面恢复播报。</p>
+                <div class="tags"><span>HarmonyOS</span><span>MapView</span><span>TurboModule</span></div>
+              </div>
+              <span class="project-arrow" aria-hidden="true"></span>
+            </div>
+          </button>
+        </article>
+        <article class="project-card service-case" data-category="ground">
+          <button class="project-open" aria-haspopup="dialog" data-project="ground" aria-label="查看无人车地勤司机端 · 多站点任务导航与跨端事件回传" data-i18n-aria-label="aria.ground">
+            <div class="project-visual service-scene" aria-hidden="true">
+              <svg class="scene-art" viewBox="0 0 480 300" fill="none" preserveAspectRatio="xMidYMid slice">
+                <defs>
+                  <pattern id="streets-ground" patternUnits="userSpaceOnUse" width="108" height="72" patternTransform="rotate(26)">
+                    <path d="M0 0H108V72H0ZM31 0V72M31 42H108M73 0V42" stroke="#415774" stroke-opacity=".45" stroke-width="2"/>
+                    <path d="M4 5H27V68H4ZM35 5H68V37H35ZM77 5H103V37H77ZM35 46H103V68H35Z" fill="#304a60" fill-opacity=".34"/>
+                  </pattern>
+                </defs>
+                <rect width="480" height="300" fill="url(#streets-ground)"/>
+                <path class="path-line minor-line" d="M241 146L276 106L319 123L337 79L395 104"/>
+                <path class="path-line" d="M78 235L120 199L151 211L194 124L241 146"/>
+                <circle cx="241" cy="146" r="24" fill="currentColor" opacity=".2"/>
+                <g class="pin"><circle cx="241" cy="146" r="8"/><circle cx="395" cy="104" r="7"/></g>
+                <path class="car" d="M-12 -11L17 0L-12 11L-6 0Z" transform="translate(174 164) rotate(-64)"/>
+              </svg>
+              <span class="scene-caption" data-i18n="ground.visual">至下一途经点</span>
+              <span class="scene-key" data-i18n="ground.key">后续路段示意</span>
+            </div>
+            <div class="project-info">
+              <div>
+                <div class="project-meta"><span data-i18n="ground.name">无人车地勤司机端</span><span data-i18n="ground.meta">多站点任务导航</span></div>
+                <h3 data-i18n="ground.title">地勤任务的分段距离回传 <span>途经点索引、到达事件与首算失败回调</span></h3>
+                <p data-i18n="ground.summary">修复多站点任务始终返回终点距离的问题。按途经点列表设置导航索引，有途经点时回传到下一站的剩余距离，无途经点时回传到终点的距离。首次算路失败由原生桥单独通知业务页面。</p>
+                <div class="tags"><span>React Native</span><span>Android</span><span>EDA / ETA</span></div>
+              </div>
+              <span class="project-arrow" aria-hidden="true"></span>
+            </div>
+          </button>
+        </article>
       </div>
     </section>
 
@@ -200,7 +382,7 @@
       <div class="section-heading"><div><h2 id="experience-title" data-i18n="experience.title">工作经历与教育</h2></div></div>
       <div class="experience-layout">
         <div class="career-timeline">
-          <article class="career-entry"><div class="career-time mono" data-i18n="career.didi.time">2023.04 — 至今<span>北京</span></div><div class="career-content"><div class="career-company"><div class="company-identity"><span class="company-logo"><img src="./assets/didi-logo-blue.png" alt="" width="28" height="28" loading="lazy" decoding="async"></span><h3 data-i18n="career.didi.company">滴滴出行 <span>地图事业部</span></h3></div><span class="current-role" data-i18n="career.current">在职</span></div><p class="career-role" data-i18n="career.didi.role">高级 Android 开发工程师</p><p data-i18n="career.didi.body">负责司机端接驾、送驾、巡航与热点推荐，参与原生与跨端导航实例管理，开发 React Native 导航设置 SDK。此前负责 Mona车机的导航纠偏、仪表诱导、车模联动及手车互联，参与内存增长和主线程卡顿排查。</p><p data-i18n="career.integration">在香港司机端，统一检索、地址解析、语音引导及问题上报的繁体中文和英文配置。在网约公交项目中，支持越界弹窗与独立地图页的围栏绘制、车辆标记和视野适配，配合 NDK 26 升级重新编译底图与导航原生库。为小桔充电接入自驾导航，支持目标 API 35 升级。</p><div class="career-focus"><span data-i18n="career.didi.navigation">地图导航与巡航</span><span>Android / RN / HarmonyOS</span><span data-i18n="career.didi.vehicle">车机与稳定性</span></div></div></article>
+          <article class="career-entry"><div class="career-time mono" data-i18n="career.didi.time">2023.04 — 至今<span>北京</span></div><div class="career-content"><div class="career-company"><div class="company-identity"><span class="company-logo"><img src="./assets/didi-logo-blue.png" alt="" width="28" height="28" loading="lazy" decoding="async"></span><h3 data-i18n="career.didi.company">滴滴出行 <span>地图事业部</span></h3></div><span class="current-role" data-i18n="career.current">在职</span></div><p class="career-role" data-i18n="career.didi.role">高级 Android 开发工程师</p><p data-i18n="career.didi.body">负责司机端接驾、送驾、巡航与热点推荐，参与原生与跨端导航实例管理，开发 React Native 导航设置 SDK。此前负责 Mona车机的导航纠偏、仪表诱导、车模联动及手车互联，参与内存增长和主线程卡顿排查。</p><p data-i18n="career.integration">负责香港司机端双语地图和网约公交多站点导航。为客企司机端修复拼车途经点缺失和旧机型闪退，开发顺风车车主选路交互，为无人车地勤司机端接入分段导航，为小桔充电接入充电站导航。</p><div class="career-focus"><span data-i18n="career.didi.navigation">地图导航与巡航</span><span>Android / RN / HarmonyOS</span><span data-i18n="career.didi.vehicle">车机与稳定性</span></div></div></article>
           <article class="career-entry"><div class="career-time mono" data-i18n="career.weibo.time">2022.07 — 2023.04<span>北京</span></div><div class="career-content"><div class="career-company"><div class="company-identity"><span class="company-logo"><img src="./assets/weibo-logo-blue.png" alt="" width="28" height="28" loading="lazy" decoding="async"></span><h3 data-i18n="career.weibo.company">新浪微博 <span>微博产品部</span></h3></div></div><p class="career-role" data-i18n="career.weibo.role">初级移动端开发工程师</p><p data-i18n="career.weibo.body">参与微博 Android 主端基础框架迁移，排查版本兼容性问题，协助完成日常构建、发版和灰度验证。</p><div class="career-focus"><span data-i18n="career.weibo.infrastructure">基础架构</span><span data-i18n="career.weibo.release">构建发版</span><span data-i18n="career.weibo.compatibility">兼容性排查</span></div></div></article>
         </div>
         <aside class="education-panel" aria-label="教育背景" data-i18n-aria-label="aria.education"><article><span class="education-year mono">2019.09 — 2022.07</span><h3 data-i18n="education.nju.name">南京大学</h3><p data-i18n="education.nju.degree">计算机技术 · 硕士</p><div class="education-detail" data-i18n="education.nju.grade">均分 88.76 · Top 20%</div><small data-i18n="education.nju.practice">Python / PyTorch 强化学习实践</small></article><article><span class="education-year mono">2015.09 — 2019.07</span><h3 data-i18n="education.nnu.name">南京师范大学</h3><p data-i18n="education.nnu.degree">计算机科学与技术 · 本科</p><div class="education-detail">GPA 3.98 · Top 5%</div></article><div class="education-honors" data-i18n="education.honors">国家奖学金<br>全国大学生数学建模竞赛江苏省一等奖<br>英语 CET-6 · 545</div></aside>

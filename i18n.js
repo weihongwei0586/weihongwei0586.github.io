@@ -82,10 +82,10 @@ const portfolioCopy = {
     "contact.copy": "，复制邮箱地址",
     "footer.credits": "图标来源",
     "dialog.contact": "邮件交流",
-    "page.description": "魏宏伟，滴滴高级 Android 开发工程师。专注多实例导航、跨端 SDK、Mona车机地图及小桔充电等业务的导航接入。",
+    "page.description": "魏宏伟，滴滴高级 Android 开发工程师。地图与导航 SDK、Mona车机、香港司机端、网约公交、客企司机端、顺风车车主、无人车地勤司机端和小桔充电的技术案例。",
     "aria.home": "魏宏伟，返回首页",
     "aria.navigation": "主导航",
-    "aria.filter": "按技术方向筛选项目",
+    "aria.filter": "按平台或业务筛选项目",
     "aria.android": "查看 Android 订单改点与司乘碰面案例",
     "aria.harmony": "查看鸿蒙导航多实例与语音交接案例",
     "aria.react": "查看跨端导航设置与渲染优化案例",
@@ -127,8 +127,48 @@ const portfolioCopy = {
     "apk.base": "接入前",
     "apk.full": "接入自驾导航后",
     "apk.slim": "裁剪语音助手依赖后",
-    "career.integration": "在香港司机端，统一检索、地址解析、语音引导及问题上报的繁体中文和英文配置。在网约公交项目中，支持越界弹窗与独立地图页的围栏绘制、车辆标记和视野适配，配合 NDK 26 升级重新编译底图与导航原生库。为小桔充电接入自驾导航，支持目标 API 35 升级。",
-    "dialog.back": "返回作品集"
+    "career.integration": "负责香港司机端双语地图和网约公交多站点导航。为客企司机端修复拼车途经点缺失和旧机型闪退，开发顺风车车主选路交互，为无人车地勤司机端接入分段导航，为小桔充电接入充电站导航。",
+    "dialog.back": "返回作品集",
+    "hongkong.label": "香港司机端",
+    "hongkong.name": "香港司机端",
+    "hongkong.meta": "繁中与英文导航",
+    "hongkong.key": "双语地点检索示意",
+    "hongkong.title": "香港司机端的双语导航 <span>应用内语言切换、地图标记与途经点确认</span>",
+    "hongkong.summary": "负责香港司机端地图研发。将宿主应用的语言设置同步给地点检索、行中引导、导航设置和问题上报。应用与手机系统语言不同时，地图组件仍按司机选择的语言加载文案和图标。",
+    "aria.hongkong": "查看香港司机端 · 繁体中文与英文导航适配",
+    "bus.label": "网约公交",
+    "bus.name": "网约公交司机端",
+    "bus.meta": "多站点导航",
+    "bus.visual": "运营围栏示意",
+    "bus.key": "站点与车辆位置",
+    "bus.title": "按站序算路与到站引导 <span>车长参数、站点匹配和等驾视野</span>",
+    "bus.summary": "负责网约公交司机端地图研发。算路时传入车长和站点所在道路的 Link ID，分别处理途经站与终点的到达事件。站序变更时保留地图视野，等驾时按乘客与站点的距离筛选位置标记。",
+    "aria.bus": "查看网约公交司机端 · 多站点算路与等驾地图",
+    "enterprise.label": "客企司机端",
+    "enterprise.name": "客企司机端",
+    "enterprise.meta": "导航兼容性",
+    "enterprise.stage0": "算路结果提示",
+    "enterprise.stage1": "主线程消息",
+    "enterprise.stage2": "窗口异常处理",
+    "enterprise.title": "拼车途经点与旧机型兼容 <span>导航节点坐标、Toast 窗口异常与依赖管理</span>",
+    "enterprise.summary": "修复拼车行程中途经点缺失的问题，统一等驾和行中页面读取导航坐标的逻辑。在 Android 7.1 真机上复现算路完成后的闪退，将问题定位到自定义 Toast 的窗口令牌失效。",
+    "aria.enterprise": "查看客企司机端 · 拼车途经点修复与 Android 兼容性",
+    "hitch.label": "顺风车车主",
+    "hitch.name": "顺风车车主",
+    "hitch.meta": "拼车选路",
+    "hitch.visual": "多路线全览示意",
+    "hitch.key": "下一途经点与终点",
+    "hitch.title": "拼车选路与多实例导航 <span>折线点击、全览视野和语音播放权</span>",
+    "hitch.summary": "修复鸿蒙首次打开选路页时点击路线无响应的问题，让全览视野同时覆盖剩余路线、下一途经点与终点。Android 端按地图实例栈管理导航激活状态，避免被覆盖的页面恢复播报。",
+    "aria.hitch": "查看顺风车车主 · 拼车场景的多路线交互与语音控制",
+    "ground.label": "无人车地勤司机端",
+    "ground.name": "无人车地勤司机端",
+    "ground.meta": "多站点任务导航",
+    "ground.visual": "至下一途经点",
+    "ground.key": "后续路段示意",
+    "ground.title": "地勤任务的分段距离回传 <span>途经点索引、到达事件与首算失败回调</span>",
+    "ground.summary": "修复多站点任务始终返回终点距离的问题。按途经点列表设置导航索引，有途经点时回传到下一站的剩余距离，无途经点时回传到终点的距离。首次算路失败由原生桥单独通知业务页面。",
+    "aria.ground": "查看无人车地勤司机端 · 多站点任务导航与跨端事件回传"
   },
   "en": {
     "page.title": "Hongwei Wei | Navigation SDKs and in-car systems",
@@ -212,10 +252,10 @@ const portfolioCopy = {
     "contact.copy": ", copy email address",
     "footer.credits": "Icon credits",
     "dialog.contact": "Email me",
-    "page.description": "Hongwei Wei, senior Android engineer at DiDi. Selected work in navigation SDKs, Mona in-car systems and navigation integration for Xiaoju Charging.",
+    "page.description": "Hongwei Wei, senior Android engineer at DiDi. Navigation SDKs, Mona in-car maps, driver apps for Hong Kong, on-demand buses, enterprise fleets and Hitch, plus ground crew navigation and Xiaoju Charging.",
     "aria.home": "Hongwei Wei, back to home",
     "aria.navigation": "Main navigation",
-    "aria.filter": "Filter projects by platform",
+    "aria.filter": "Filter projects by platform or service",
     "aria.android": "Read about pickup routing and rider tracking on Android",
     "aria.harmony": "Read about navigation handoffs on HarmonyOS",
     "aria.react": "Read about React Native settings and rendering",
@@ -257,8 +297,48 @@ const portfolioCopy = {
     "apk.base": "Before integration",
     "apk.full": "With navigation",
     "apk.slim": "After dependency removal",
-    "career.integration": "For Hong Kong, I aligned Traditional Chinese and English settings across search, address lookup, voice guidance and reporting. For on-demand buses, I supported geofence overlays, vehicle markers and camera bounds in the alert dialog and map screen, and rebuilt native map and navigation libraries for NDK 26. I also integrated navigation in Xiaoju Charging.",
-    "dialog.back": "Back to portfolio"
+    "career.integration": "I lead map integration for Hong Kong drivers and on-demand buses. I fixed waypoint and compatibility issues in the enterprise driver app, implemented route selection for Hitch and integrated navigation for ground crew drivers and Xiaoju Charging.",
+    "dialog.back": "Back to portfolio",
+    "hongkong.label": "HK Driver",
+    "hongkong.name": "Hong Kong Driver",
+    "hongkong.meta": "Bilingual navigation",
+    "hongkong.key": "Bilingual search example",
+    "hongkong.title": "Navigation in two languages <span>App locale, map labels and stop confirmation</span>",
+    "hongkong.summary": "I lead map integration for DiDi’s Hong Kong driver app. Search, guidance, settings and reporting follow the driver’s choice of Traditional Chinese or English, even when the phone uses a different language.",
+    "aria.hongkong": "Read about Hong Kong Driver · Traditional Chinese and English navigation",
+    "bus.label": "On-demand Bus",
+    "bus.name": "On-demand Bus",
+    "bus.meta": "Multi-stop routing",
+    "bus.visual": "Service area example",
+    "bus.key": "Stops and vehicle",
+    "bus.title": "Routing for changing stop lists <span>Vehicle length, road links and pickup maps</span>",
+    "bus.summary": "I lead map integration for the bus driver app. Routing requests carry vehicle length and a road link ID for each stop. The app distinguishes intermediate stops from the final destination and preserves the driver’s map view when stops change.",
+    "aria.bus": "Read about On-demand Bus · Multi-stop routes and pickup maps",
+    "enterprise.label": "Enterprise",
+    "enterprise.name": "Enterprise Driver",
+    "enterprise.meta": "Android compatibility",
+    "enterprise.stage0": "Route notification",
+    "enterprise.stage1": "Main thread",
+    "enterprise.stage2": "Window error",
+    "enterprise.title": "Missing stops and legacy devices <span>Waypoint coordinates, Toast windows and SDK dependencies</span>",
+    "enterprise.summary": "I restored missing stops in shared trips by reading the same navigation coordinates before and during a trip. On Android 7.1, I traced a crash after routing to an invalid window token in a custom Toast.",
+    "aria.enterprise": "Read about Enterprise Driver · Reliable waypoints and Android compatibility",
+    "hitch.label": "Hitch Driver",
+    "hitch.name": "DiDi Hitch Driver",
+    "hitch.meta": "Carpool routing",
+    "hitch.visual": "Route options example",
+    "hitch.key": "Next stop and destination",
+    "hitch.title": "Route choice for carpool drivers <span>Route taps, camera bounds and voice guidance</span>",
+    "hitch.summary": "I restored route taps on first opening the HarmonyOS route picker and kept the next stop and destination visible in the overview. On Android, a map stack prevents a covered page from resuming voice guidance.",
+    "aria.hitch": "Read about DiDi Hitch Driver · Route selection and voice guidance for carpool trips",
+    "ground.label": "AV Ground Crew",
+    "ground.name": "AV Ground Crew",
+    "ground.meta": "Multi-stop navigation",
+    "ground.visual": "To the next stop",
+    "ground.key": "Later legs · example",
+    "ground.title": "Distance to the next task stop <span>Waypoint indexing, arrival events and initial routing errors</span>",
+    "ground.summary": "I fixed a distance callback that always reported the final destination. The app now reports distance to the next waypoint, then to the destination once no stops remain. The native bridge reports initial routing failures separately.",
+    "aria.ground": "Read about AV Ground Crew · Multi-stop navigation for ground crew drivers"
   }
 };
 
@@ -403,6 +483,125 @@ const projectDetailsEn = {
       [
         "SDK compatibility and debugging",
         "I supported the host app’s move to target API 35 by checking differences between its customized build and the navigation SDK, then verifying in-trip guidance and label placement. I enabled simulated location in debug builds and fixed a layout jump when the quick settings panel opened."
+      ]
+    ]
+  },
+  "hongkong": {
+    "platform": "Hong Kong Driver  /  Android",
+    "title": "Traditional Chinese and English navigation",
+    "summary": "I integrated the app’s language selection into the map SDK and adapted text and icons for both languages. I also implemented the Hong Kong workflow for manually confirming arrival at a stop.",
+    "sections": [
+      [
+        "Use the language selected in the app",
+        "The SDK reads the app locale at startup and listens for language changes during the session. I guarded against duplicate registration and propagated zh-HK or en-US to maps, search, guidance, settings and reporting."
+      ],
+      [
+        "Refresh the language on each search request",
+        "City lists, address suggestions, keyword search and reverse geocoding share the SDK locale. Reverse geocoding reuses its request object, so I refresh the language parameter before each request to prevent results in the previous language."
+      ],
+      [
+        "Scope resources to the map component",
+        "When the app and device locales differ, I copy the current Configuration, set the desired locale and call createConfigurationContext. The component can then resolve its own strings and images without changing the host app’s global configuration."
+      ],
+      [
+        "Fit translated labels to the available space",
+        "I selected localized artwork for trip endpoints, highway entrances and exits, and day and night controls. For speed warnings, I measured text with Paint.measureText and scaled the font only when the label would otherwise be clipped."
+      ],
+      [
+        "Separate proximity alerts from arrival",
+        "Drivers can see a proximity alert when they enter a geofence and confirm arrival themselves. I passed the host’s arrival policy through the trip presenter and routing request to the navigation adapter, which translated it into an engine option specific to this service."
+      ]
+    ]
+  },
+  "bus": {
+    "platform": "On-demand Bus  /  Android",
+    "title": "Multi-stop routes and pickup maps",
+    "summary": "Bus routes can change as bookings come in. I own the driver app’s map integration, stop guidance, road testing and SDK delivery.",
+    "sections": [
+      [
+        "Pass road and vehicle constraints to the router",
+        "Stops on adjacent roads can have nearly identical coordinates. I included the road link ID alongside the coordinates and added an interface for the host to supply vehicle length, giving the routing engine more context for road matching and route selection."
+      ],
+      [
+        "Distinguish intermediate stops from the destination",
+        "I handled stop updates on the main thread, recalculated the route in the new order and kept the map view stable. Compact guidance shows the next stop, falling back to the destination when no intermediate stops remain. Separate callbacks let the app update stop progress and trip status independently."
+      ],
+      [
+        "Keep the pickup map usable while drivers pan",
+        "I filtered rider markers by distance from the pickup stop and grayed out stale locations. Panning suspends automatic zoom so the next position update does not take the driver back to the vehicle."
+      ],
+      [
+        "Check geofence layouts and deliver native libraries",
+        "I built a polygon overlay example and worked with the app team to check vehicle markers, bubbles and camera padding in the boundary alert and full map. I also rebuilt the native map and navigation libraries for NDK 26."
+      ]
+    ]
+  },
+  "enterprise": {
+    "platform": "Enterprise Driver  /  Android",
+    "title": "Reliable waypoints and Android compatibility",
+    "summary": "I maintained the map SDK integration for the enterprise driver app, fixed missing stops and a device-specific crash, and supported the host app’s Android upgrade.",
+    "sections": [
+      [
+        "Use the routing target for each stop",
+        "The waiting and in-trip presenters both read coordinates from a point of interest, which left some stops missing from shared trips. I switched both to the navigation node’s target coordinates so each screen builds waypoints from the same source."
+      ],
+      [
+        "Isolate a crash after route calculation",
+        "On an affected Android 7.1 device, the app closed just after a route came back, with no application stack trace. I compared runs with and without the custom Toast and checked system window logs to isolate the failure to the notification."
+      ],
+      [
+        "Handle the error when the window is displayed",
+        "Toast window operations run asynchronously. A catch around show() misses errors raised when the Handler processes the message. I handled BadTokenException at dispatch time inside the notification component, avoiding a new framework dependency."
+      ],
+      [
+        "Adapt broadcast registration for Android 14",
+        "For the host app’s move to target API 34, I registered in-app search receivers with RECEIVER_NOT_EXPORTED on Android 13 and later, retaining the earlier API on older devices. I also decoupled navigation settings from the Bluetooth client and removed unused transitive dependencies in Gradle."
+      ]
+    ]
+  },
+  "hitch": {
+    "platform": "DiDi Hitch Driver  /  Android · HarmonyOS · React Native",
+    "title": "Route selection and voice guidance for carpool trips",
+    "summary": "I implemented route selection and overview controls on HarmonyOS, managed concurrent maps on Android and bridged trip and settings data from React Native.",
+    "sections": [
+      [
+        "Restore taps when routes are redrawn",
+        "The map can load before or after route selection begins. I cached the polyline tap listener, attached it to the current route on entry and after redraws, and cleared it when navigation ended. This fixed missed taps when the route picker first opened."
+      ],
+      [
+        "Keep the full trip in view",
+        "I suspended automatic recentering in overview mode and fitted the remaining path, next stop and destination into the camera bounds. Touch input resets the route panel timer, and opening settings closes the picker to prevent overlapping panels."
+      ],
+      [
+        "Check the active map before resuming audio",
+        "On Android, I paired each MapView with a navigation adapter in a stack. Pages without a driving adapter can also hold a position. Checking the top entry in onResume keeps driving prompts from competing with walking guidance in the foreground."
+      ],
+      [
+        "Adapt controls to the trip stage",
+        "I passed driver and service context through TurboModule to initialize native settings. The trip stage determines which overview and recenter controls are available, including the route picker behavior for the last booking in a carpool."
+      ]
+    ]
+  },
+  "ground": {
+    "platform": "AV Ground Crew  /  React Native · Android",
+    "title": "Multi-stop navigation for ground crew drivers",
+    "summary": "I integrated place search and driving guidance into the mobile app used by drivers supporting autonomous vehicle operations. I adapted an existing map bridge to the way their tasks sequence stops.",
+    "sections": [
+      [
+        "Report distance to the right stop",
+        "A reused trip flow always passed the index for a route without intermediate stops. I initialized the index from the supplied waypoint list so the distance callback reports the next stop and falls back to the destination only when the list is empty."
+      ],
+      [
+        "Separate startup errors from rerouting errors",
+        "I cleared the initial routing flag after the first calculation. If it failed, the Android bridge returned the navigation code and engine error to the corresponding map instance. Later rerouting failures stayed in the in-trip event flow."
+      ],
+      [
+        "Deliver final arrival independently",
+        "I dispatched waypoint data and final arrival through separate React Native events. The final arrival callback no longer depends on optional waypoint fields, so the app can close the task even when that data is absent."
+      ],
+      [
+        "Connect search results and map markers",
+        "I investigated search module autolinking and city list loading, then checked how place IDs reached the routing request. On changes to the stop order, I cleared old markers and assigned icons and layer order by point type and sequence."
       ]
     ]
   }
