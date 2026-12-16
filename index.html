@@ -4,14 +4,14 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <meta name="theme-color" content="#080d16">
-  <meta name="description" content="魏宏伟，滴滴高级 Android 开发工程师，负责香港司机端与国内网约公交司机端的地图研发。项目涉及 Android、鸿蒙、React Native 和 Mona 车机地图。" data-i18n-content="page.description">
+  <meta name="description" content="魏宏伟，滴滴高级 Android 开发工程师。专注多实例导航、跨端 SDK、Mona车机地图及小桔充电等业务的导航接入。" data-i18n-content="page.description">
   <title data-i18n="page.title">魏宏伟｜地图导航与车载系统</title>
   <link rel="icon" href="./favicon.svg" type="image/svg+xml">
   <link rel="stylesheet" href="./styles.css">
-  <link rel="stylesheet" href="./navigation-theme.css?v=20261216">
-  <script src="./i18n.js?v=2026121602" defer></script>
-  <script src="./app.js?v=2026121602" defer></script>
-  <script src="./project-map.js?v=20261216" defer></script>
+  <link rel="stylesheet" href="./navigation-theme.css?v=2026121603">
+  <script src="./i18n.js?v=2026121603" defer></script>
+  <script src="./app.js?v=2026121603" defer></script>
+  <script src="./project-map.js?v=2026121603" defer></script>
 </head>
 <body>
   <a class="skip-link" href="#main" data-i18n="skip">跳转到主要内容</a>
@@ -40,7 +40,7 @@
       <div class="hero-copy">
         <div class="eyebrow hero-role"><span data-i18n="hero.role">高级 Android 开发工程师</span></div>
         <h1 id="hero-title" data-i18n="hero.title">魏宏伟<span>地图导航与车载系统</span></h1>
-        <p class="hero-description" data-i18n="hero.description">我在滴滴负责香港司机端和国内网约公交司机端的地图研发，主要开发 Android、鸿蒙和 React Native 导航 SDK。此前在 Mona 车机项目中负责导航与自动泊车之间的画面切换。</p>
+        <p class="hero-description" data-i18n="hero.description">我在滴滴负责香港司机端和国内网约公交司机端的地图研发，主要设计和开发 Android、鸿蒙与 React Native 导航 SDK。在 Mona车机项目中，我负责人工纠偏、仪表导航、车模联动和手车互联等功能。</p>
         <div class="hero-actions"><a class="button button-primary" href="#projects" data-i18n="hero.work">查看项目</a><a class="text-link" href="#experience" data-i18n="hero.about">工作经历</a></div>
       </div>
       <section class="project-map" id="project-map" aria-label="项目导航" data-i18n-aria-label="map.title">
@@ -55,7 +55,8 @@
             <button type="button" class="route-stop" data-route="android" aria-pressed="true" aria-controls="route-android"><span>Android</span></button>
             <button type="button" class="route-stop" data-route="harmony" aria-pressed="false" aria-controls="route-harmony"><span>HarmonyOS</span></button>
             <button type="button" class="route-stop" data-route="react" aria-pressed="false" aria-controls="route-react"><span>React Native</span></button>
-            <button type="button" class="route-stop" data-route="mona" aria-pressed="false" aria-controls="route-mona"><span>Mona</span></button>
+            <button type="button" class="route-stop" data-route="mona" aria-pressed="false" aria-controls="route-mona"><span data-i18n="mona.label">Mona车机</span></button>
+            <button type="button" class="route-stop" data-route="charging" aria-pressed="false" aria-controls="route-charging"><span data-i18n="charging.label">小桔充电</span></button>
           </div>
         </div>
         <div class="route-footer" aria-live="polite">
@@ -72,8 +73,12 @@
             <button type="button" aria-haspopup="dialog" data-project="react" data-i18n="map.open">查看详情</button>
           </div>
           <div class="route-detail" id="route-mona" hidden>
-            <span data-i18n="mona.meta">车机地图与性能</span>
+            <span data-i18n="mona.meta">车载导航与车辆信号</span>
             <button type="button" aria-haspopup="dialog" data-project="mona" data-i18n="map.open">查看详情</button>
+          </div>
+          <div class="route-detail" id="route-charging" hidden>
+            <span data-i18n="charging.meta">自驾导航 SDK 接入</span>
+            <button type="button" aria-haspopup="dialog" data-project="charging" data-i18n="map.open">查看详情</button>
           </div>
         </div>
       </section>
@@ -81,8 +86,10 @@
 
     <section class="section container" id="projects" aria-labelledby="projects-title">
       <div class="section-heading"><div><h2 id="projects-title" data-i18n="projects.title">代表项目</h2></div></div>
-      <div class="project-toolbar"><div class="filters" role="group" aria-label="按技术方向筛选项目" data-i18n-aria-label="aria.filter"><button class="filter active" data-filter="all" aria-pressed="true" data-i18n="projects.all">全部项目</button><button class="filter" data-filter="android" aria-pressed="false">Android</button><button class="filter" data-filter="harmony" aria-pressed="false">HarmonyOS</button><button class="filter" data-filter="react" aria-pressed="false">React Native</button><button class="filter" data-filter="mona" aria-pressed="false">Mona</button></div></div>
-      <p class="sr-only" id="filter-status" role="status" aria-live="polite">显示全部 4 个案例</p>
+      <div class="project-toolbar"><div class="filters" role="group" aria-label="按技术方向筛选项目" data-i18n-aria-label="aria.filter"><button class="filter active" data-filter="all" aria-pressed="true" data-i18n="projects.all">全部项目</button><button class="filter" data-filter="android" aria-pressed="false">Android</button><button class="filter" data-filter="harmony" aria-pressed="false">HarmonyOS</button><button class="filter" data-filter="react" aria-pressed="false">React Native</button>
+        <button class="filter" data-filter="mona" aria-pressed="false" data-i18n="mona.label">Mona车机</button>
+        <button class="filter" data-filter="charging" aria-pressed="false" data-i18n="charging.label">小桔充电</button></div></div>
+      <p class="sr-only" id="filter-status" role="status" aria-live="polite">共 5 个项目</p>
       <div class="projects-grid">
         <article class="project-card project-featured" data-category="android">
           <button class="project-open" aria-haspopup="dialog" data-project="android" aria-label="查看 Android 订单改点与司乘碰面案例" data-i18n-aria-label="aria.android">
@@ -92,7 +99,7 @@
               <div class="route-card"><span class="route-icon">⌁</span><div><span class="mono">TRIP UPDATE</span><strong data-i18n="android.visual.state">已更新下车点</strong></div><span>↗</span></div>
 
             </div>
-            <div class="project-info"><div><div class="project-meta"><span>ANDROID</span><span data-i18n="android.meta">司机端地图导航</span></div><h3 data-i18n="android.title">下车点变更不影响接驾 <span>订单变更与司乘碰面</span></h3><p data-i18n="android.summary">乘客更改目的地后，司机仍按原路线前往上车点，地图只更新后续的送驾路线。乘客步行折返时，地图也能恢复相应路段，保持头像、朝向与路线一致。</p><div class="tags"><span data-i18n="android.tag.instances">订单状态</span><span data-i18n="android.tag.state">分段算路</span><span data-i18n="android.tag.markers">司乘碰面</span></div></div><span class="project-arrow" aria-hidden="true"></span></div>
+            <div class="project-info"><div><div class="project-meta"><span>ANDROID</span><span data-i18n="android.meta">司机端地图导航</span></div><h3 data-i18n="android.title">订单动态改点与分段算路 <span>终点快照、轨迹匹配与地图增量渲染</span></h3><p data-i18n="android.summary">接驾与送驾使用独立的目标点，乘客修改下车点时仅重算受影响的路段。司乘碰面场景下，定位匹配使用完整步行轨迹，地图按路段索引增量裁剪，支持折返时恢复已走路段。</p><div class="tags"><span data-i18n="android.tag.instances">POI 快照</span><span data-i18n="android.tag.state">分段算路</span><span data-i18n="android.tag.markers">司乘碰面</span></div></div><span class="project-arrow" aria-hidden="true"></span></div>
           </button>
         </article>
         <article class="project-card" data-category="harmony">
@@ -110,7 +117,7 @@
                 </div>
               </div>
             </div>
-            <div class="project-info"><div><div class="project-meta"><span>HARMONYOS</span><span data-i18n="harmony.meta">导航实例管理</span></div><h3 data-i18n="harmony.title">只有前台地图播放导航语音 <span>原生与跨端页面的导航切换</span></h3><p data-i18n="harmony.summary">切换地图后，后台订单页仍可上报到达，语音只由当前导航实例播放。鸿蒙真机记录显示，打开热力图时巡航暂停，返回后原巡航实例恢复。</p><div class="tags"><span>ArkTS / ArkUI</span><span>EventHub</span><span data-i18n="harmony.tag">回调隔离</span></div></div><span class="project-arrow" aria-hidden="true"></span></div>
+            <div class="project-info"><div><div class="project-meta"><span>HARMONYOS</span><span data-i18n="harmony.meta">导航实例管理</span></div><h3 data-i18n="harmony.title">多实例导航与事件隔离 <span>ArkUI 页面栈、异步绑定与回调重入</span></h3><p data-i18n="harmony.summary">原生与 React Native 页面共用导航实例栈。将地图绑定、引擎激活及订单事件分开管理，避免异步加载顺序影响播报权限，保留后台订单的到达上报。</p><div class="tags"><span>ArkTS / ArkUI</span><span>EventHub</span><span data-i18n="harmony.tag">回调隔离</span></div></div><span class="project-arrow" aria-hidden="true"></span></div>
           </button>
         </article>
         <article class="project-card" data-category="react">
@@ -124,13 +131,13 @@
                 <em data-i18n="replay.match">594 个检查点结果一致</em>
               </div>
             </div>
-            <div class="project-info"><div><div class="project-meta"><span>REACT NATIVE</span><span data-i18n="react.meta">跨端导航 SDK</span></div><h3 data-i18n="react.title">减少超速提示的重复刷新 <span>React Native 导航界面性能优化</span></h3><p data-i18n="react.summary">以 60 Hz 回放同一段 9 秒动画，超速箭头的透明度赋值尝试减少了 83.3%。594 个检查点的透明度与动画启停状态均与原版一致。</p><div class="tags"><span>TurboModule</span><span>CodeGen</span><span data-i18n="react.tag">渲染优化</span></div></div><span class="project-arrow" aria-hidden="true"></span></div>
+            <div class="project-info"><div><div class="project-meta"><span>REACT NATIVE</span><span data-i18n="react.meta">跨端导航 SDK</span></div><h3 data-i18n="react.title">跨端导航 SDK 与渲染优化 <span>多运行时桥接、设置同步与动画调度</span></h3><p data-i18n="react.summary">开发导航设置 SDK，以快照和版本校验处理并发写入。全屏导航按显示值订阅距离，保留米级引导判断。以 60 Hz 回放 9 秒动画，超速箭头透明度赋值尝试减少 83.3%。</p><div class="tags"><span>TurboModule</span><span>CodeGen</span><span data-i18n="react.tag">渲染优化</span></div></div><span class="project-arrow" aria-hidden="true"></span></div>
           </button>
         </article>
         <article class="project-card project-featured" data-category="mona">
-          <button class="project-open" aria-haspopup="dialog" data-project="mona" aria-label="查看 Mona 车机性能排查与泊车转场案例" data-i18n-aria-label="aria.mona">
+          <button class="project-open" aria-haspopup="dialog" data-project="mona" aria-label="查看 Mona车机仪表导航、人工纠偏和性能分析" data-i18n-aria-label="aria.mona">
             <div class="project-visual mona-visual" aria-hidden="true">
-              <div class="visual-label mono">COCKPIT HMI <span data-i18n="projects.mockup">界面示意</span></div>
+              <div class="visual-label mono"><span data-i18n="projects.mockup">界面示意</span></div>
               <div class="mona-screen">
                 <div class="mona-landscape">
                   <div class="mona-ridge"></div>
@@ -149,10 +156,31 @@
             </div>
             <div class="project-info">
               <div>
-                <div class="project-meta"><span>MONA</span><span data-i18n="mona.meta">车机地图与性能</span></div>
-                <h3 data-i18n="mona.title">追踪车机原生内存增长 <span>Mona 地图性能分析与泊车转场</span></h3>
-                <p data-i18n="mona.summary">团队通过两轮各约 13 小时的导航实验，将排查范围缩小到原生内存。我编写了批量解析工具，按动态库绘制内存变化曲线，用于比较不同版本的定位库在实车上的表现。</p>
-                <div class="tags"><span>Android</span><span>Native Memory</span><span data-i18n="mona.tag">三维转场</span></div>
+                <div class="project-meta"><span data-i18n="mona.label">Mona车机</span><span data-i18n="mona.meta">车载导航与车辆信号</span></div>
+                <h3 data-i18n="mona.title">中控与仪表导航同步 <span>人工纠偏、三维车模、手车互联与性能分析</span></h3>
+                <p data-i18n="mona.summary">将转向码和距离合并为仪表指令，串行写入车辆属性。负责主辅路及桥上桥下纠偏、车控信号与三维车模联动、微信目的地下发和泊车转场，并开发原生内存分配栈分析工具。</p>
+                <div class="tags"><span>CarPropertyManager</span><span>LiveData</span><span>Native Heap</span></div>
+              </div>
+              <span class="project-arrow" aria-hidden="true"></span>
+            </div>
+          </button>
+        </article>
+        <article class="project-card project-featured" data-category="charging">
+          <button class="project-open" aria-haspopup="dialog" data-project="charging" aria-label="查看小桔充电自驾导航接入及包体优化" data-i18n-aria-label="aria.charging">
+            <div class="project-visual charging-visual" aria-hidden="true">
+              <div class="apk-chart">
+                <strong data-i18n="apk.chart">小桔充电 · APK 体积对比</strong>
+                <div><span data-i18n="apk.base">接入前</span><b>~50 MB</b><i style="--size:62.5%"></i></div>
+                <div><span data-i18n="apk.full">接入自驾导航后</span><b>~80 MB</b><i style="--size:100%"></i></div>
+                <div><span data-i18n="apk.slim">裁剪语音助手依赖后</span><b>~68 MB</b><i style="--size:85%"></i></div>
+              </div>
+            </div>
+            <div class="project-info">
+              <div>
+                <div class="project-meta"><span data-i18n="charging.name">小桔充电</span><span data-i18n="charging.meta">自驾导航 SDK 接入</span></div>
+                <h3 data-i18n="charging.title">充电站导航接入与包体优化 <span>宿主服务适配、行程事件回传与依赖裁剪</span></h3>
+                <p data-i18n="charging.summary">通过 SPI 对接宿主服务，以 URI 传递起终点 POI。导航 SDK 经 EventBus 回传剩余距离、算路错误和到达事件。移除非必需的语音助手依赖后，APK 从约 80 MB 减至 68 MB。</p>
+                <div class="tags"><span>Android SPI</span><span>EventBus</span><span>Gradle</span></div>
               </div>
               <span class="project-arrow" aria-hidden="true"></span>
             </div>
@@ -164,7 +192,7 @@
     <section class="about-section" id="about" aria-labelledby="about-title">
       <div class="container about-grid">
         <figure class="about-art"><img class="about-portrait" src="./assets/hongwei-wei.jpg" width="2080" height="3120" alt="魏宏伟与小狗在户外的合影" data-i18n-alt="about.photoAlt" loading="lazy" decoding="async"></figure>
-        <div class="about-copy"><h2 id="about-title" data-i18n="about.title">关于我</h2><p data-i18n="about.intro">我于 2022 年在南京大学取得计算机技术硕士学位，毕业后在微博从事 Android 基础框架和版本发布工作。2023 年加入滴滴地图事业部，先后参与车机地图、司机端导航和跨端 SDK 研发。</p><p data-i18n="about.scope">在香港司机端项目中，我参与了地图首次接入、联调路测和上线后的维护。司机切换语言后，地图控件、导航语音、地点搜索、地址解析和问题上报都会沿用同一项语言设置。</p></div>
+        <div class="about-copy"><h2 id="about-title" data-i18n="about.title">关于我</h2><p data-i18n="about.intro">2022 年毕业于南京大学计算机技术专业，获硕士学位。曾在新浪微博参与 Android 基础框架迁移和构建发布。2023 年加入滴滴地图事业部，先后参与 Mona车机地图、司机端原生导航及跨端 SDK 研发。</p><p data-i18n="about.scope">我的工作涉及地图应用与导航 SDK 两层。应用侧负责订单状态、地图交互和车控信号的处理。SDK 侧主要解决地图异步加载、导航实例切换、跨端事件分发和设置持久化中的时序问题。</p></div>
       </div>
     </section>
 
@@ -172,20 +200,20 @@
       <div class="section-heading"><div><h2 id="experience-title" data-i18n="experience.title">工作经历与教育</h2></div></div>
       <div class="experience-layout">
         <div class="career-timeline">
-          <article class="career-entry"><div class="career-time mono" data-i18n="career.didi.time">2023.04 — 至今<span>北京</span></div><div class="career-content"><div class="career-company"><div class="company-identity"><span class="company-logo"><img src="./assets/didi-logo-blue.png" alt="" width="28" height="28" loading="lazy" decoding="async"></span><h3 data-i18n="career.didi.company">滴滴出行 <span>地图事业部</span></h3></div><span class="current-role" data-i18n="career.current">在职</span></div><p class="career-role" data-i18n="career.didi.role">高级 Android 开发工程师</p><p data-i18n="career.didi.body">负责司机端订单导航、巡航和热点推荐。开发了设置页与行程中快捷面板共用的 React Native 导航设置 SDK，参与 Android 和鸿蒙端的多实例导航设计。此前负责 Mona 车机地图与泊车画面的切换，参与内存增长和卡顿排查。</p><div class="career-focus"><span data-i18n="career.didi.navigation">地图导航与巡航</span><span>Android / RN / HarmonyOS</span><span data-i18n="career.didi.vehicle">车机与稳定性</span></div></div></article>
+          <article class="career-entry"><div class="career-time mono" data-i18n="career.didi.time">2023.04 — 至今<span>北京</span></div><div class="career-content"><div class="career-company"><div class="company-identity"><span class="company-logo"><img src="./assets/didi-logo-blue.png" alt="" width="28" height="28" loading="lazy" decoding="async"></span><h3 data-i18n="career.didi.company">滴滴出行 <span>地图事业部</span></h3></div><span class="current-role" data-i18n="career.current">在职</span></div><p class="career-role" data-i18n="career.didi.role">高级 Android 开发工程师</p><p data-i18n="career.didi.body">负责司机端接驾、送驾、巡航与热点推荐，参与原生与跨端导航实例管理，开发 React Native 导航设置 SDK。此前负责 Mona车机的导航纠偏、仪表诱导、车模联动及手车互联，参与内存增长和主线程卡顿排查。</p><p data-i18n="career.integration">在香港司机端，统一检索、地址解析、语音引导及问题上报的繁体中文和英文配置。在网约公交项目中，支持越界弹窗与独立地图页的围栏绘制、车辆标记和视野适配，配合 NDK 26 升级重新编译底图与导航原生库。为小桔充电接入自驾导航，支持目标 API 35 升级。</p><div class="career-focus"><span data-i18n="career.didi.navigation">地图导航与巡航</span><span>Android / RN / HarmonyOS</span><span data-i18n="career.didi.vehicle">车机与稳定性</span></div></div></article>
           <article class="career-entry"><div class="career-time mono" data-i18n="career.weibo.time">2022.07 — 2023.04<span>北京</span></div><div class="career-content"><div class="career-company"><div class="company-identity"><span class="company-logo"><img src="./assets/weibo-logo-blue.png" alt="" width="28" height="28" loading="lazy" decoding="async"></span><h3 data-i18n="career.weibo.company">新浪微博 <span>微博产品部</span></h3></div></div><p class="career-role" data-i18n="career.weibo.role">初级移动端开发工程师</p><p data-i18n="career.weibo.body">参与微博 Android 主端基础框架迁移，排查版本兼容性问题，协助完成日常构建、发版和灰度验证。</p><div class="career-focus"><span data-i18n="career.weibo.infrastructure">基础架构</span><span data-i18n="career.weibo.release">构建发版</span><span data-i18n="career.weibo.compatibility">兼容性排查</span></div></div></article>
         </div>
         <aside class="education-panel" aria-label="教育背景" data-i18n-aria-label="aria.education"><article><span class="education-year mono">2019.09 — 2022.07</span><h3 data-i18n="education.nju.name">南京大学</h3><p data-i18n="education.nju.degree">计算机技术 · 硕士</p><div class="education-detail" data-i18n="education.nju.grade">均分 88.76 · Top 20%</div><small data-i18n="education.nju.practice">Python / PyTorch 强化学习实践</small></article><article><span class="education-year mono">2015.09 — 2019.07</span><h3 data-i18n="education.nnu.name">南京师范大学</h3><p data-i18n="education.nnu.degree">计算机科学与技术 · 本科</p><div class="education-detail">GPA 3.98 · Top 5%</div></article><div class="education-honors" data-i18n="education.honors">国家奖学金<br>全国大学生数学建模竞赛江苏省一等奖<br>英语 CET-6 · 545</div></aside>
       </div>
-      <div class="impact-grid" aria-label="工程成果" data-i18n-aria-label="aria.impact"><article><span class="impact-label mono">BUILD EFFICIENCY</span><strong>32%–50%<span>↑</span></strong><h3 data-i18n="impact.build.title">司机端 Debug 构建提速</h3><p data-i18n="impact.build.body">完成司机主端 Jenkins 构建环境迁移，缩短日常调试包的构建时间。</p></article><article><span class="impact-label mono">PACKAGE OPTIMIZATION</span><strong><span class="impact-from">80</span><span class="impact-to">→</span>68<span class="impact-unit">MB</span></strong><h3 data-i18n="impact.apk.title">小桔充电安装包缩减约 12 MB</h3><p data-i18n="impact.apk.body">接入导航 SDK 时，移除了充电业务不需要的依赖。</p></article><article><span class="impact-label mono">BUSINESS OWNERSHIP</span><strong>2<span class="impact-unit" data-i18n="impact.ownership.unit">项业务</span></strong><h3 data-i18n="impact.ownership.title">地图客户端研发负责人</h3><p data-i18n="impact.ownership.body">负责香港司机端和国内网约公交司机端的地图接入、联调路测与上线维护。</p></article></div>
+      <div class="impact-grid" aria-label="工程成果" data-i18n-aria-label="aria.impact"><article><span class="impact-label mono">BUILD EFFICIENCY</span><strong>32%–50%<span>↑</span></strong><h3 data-i18n="impact.build.title">司机端 Debug 构建提速</h3><p data-i18n="impact.build.body">完成司机主端 Jenkins 构建环境迁移，缩短日常调试包的构建时间。</p></article><article><span class="impact-label mono">PACKAGE OPTIMIZATION</span><strong><span class="impact-from">80</span><span class="impact-to">→</span>68<span class="impact-unit">MB</span></strong><h3 data-i18n="impact.apk.title">小桔充电安装包缩减约 12 MB</h3><p data-i18n="impact.apk.body">分析 TTS 资源、语音助手及原生库占用，参与裁剪可选依赖。</p></article><article><span class="impact-label mono">BUSINESS OWNERSHIP</span><strong>2<span class="impact-unit" data-i18n="impact.ownership.unit">项业务</span></strong><h3 data-i18n="impact.ownership.title">地图客户端研发负责人</h3><p data-i18n="impact.ownership.body">负责香港司机端和国内网约公交司机端的地图接入、联调路测与上线维护。</p></article></div>
     </section>
 
     <section class="section container expertise-section" id="expertise" aria-labelledby="expertise-title">
       <div class="section-heading"><div><h2 id="expertise-title" data-i18n="expertise.title">技术与工具</h2></div></div>
       <div class="expertise-list">
-        <div class="expertise-row"><div class="expertise-name"><span class="expertise-icon android" aria-hidden="true"><img src="./assets/android.svg" width="31" height="31" alt=""></span><h3>Android<span data-i18n="expertise.android.title">地图性能诊断</span></h3></div><p data-i18n="expertise.android.body">排查地图卡顿时，对照主线程消息耗时和队列积压情况。分析内存增长时，追踪 Java 对象的引用关系，并按动态库统计原生内存分配。</p><div class="expertise-tags"><span>Java</span><span>Android SDK</span><span>Gradle / ADB</span></div></div>
+        <div class="expertise-row"><div class="expertise-name"><span class="expertise-icon android" aria-hidden="true"><img src="./assets/android.svg" width="31" height="31" alt=""></span><h3>Android<span data-i18n="expertise.android.title">地图性能诊断</span></h3></div><p data-i18n="expertise.android.body">以 Looper 消息分发耗时、队列积压和线程 CPU 采样区分主线程阻塞与高频事件堆积。按动态库聚合分配栈，跟踪原生内存增长。</p><div class="expertise-tags"><span>Java</span><span>Android SDK</span><span>Gradle / ADB</span></div></div>
         <div class="expertise-row"><div class="expertise-name"><span class="expertise-icon harmony" aria-hidden="true"><img src="./assets/harmonyos.svg" width="27" height="27" alt=""></span><h3>HarmonyOS<span data-i18n="expertise.harmony.title">导航界面与日夜模式</span></h3></div><p data-i18n="expertise.harmony.body">自动模式下，底图、导航提示和设置面板随当地日出日落同步切换。系统单独保留用户选择的模式，避免自动切换覆盖个人偏好。</p><div class="expertise-tags"><span>ArkTS</span><span>ArkUI</span><span>EventHub</span></div></div>
-        <div class="expertise-row"><div class="expertise-name"><span class="expertise-icon react">⚛</span><h3>React Native<span data-i18n="expertise.react.title">原生桥接与设置同步</span></h3></div><p data-i18n="expertise.react.body">不同业务包共用原生页面栈。用 TypeScript 定义模块接口，按页面标识分发导航状态，按司机账号保存导航设置。</p><div class="expertise-tags"><span>TypeScript / JS</span><span>TurboModule</span><span>CodeGen</span></div></div>
+        <div class="expertise-row"><div class="expertise-name"><span class="expertise-icon react">⚛</span><h3>React Native<span data-i18n="expertise.react.title">原生桥接与设置同步</span></h3></div><p data-i18n="expertise.react.body">通过 TurboModule 和 CodeGen 对接原生页面栈，按运行时和页面标识路由事件。使用 Protobuf 快照、串行写入和版本校验处理并发修改。</p><div class="expertise-tags"><span>TypeScript / JS</span><span>TurboModule</span><span>CodeGen</span></div></div>
         <div class="expertise-row"><div class="expertise-name"><span class="expertise-icon ai" aria-hidden="true"><img src="./assets/ai-sparkles.svg" width="30" height="30" alt=""></span><h3>AI & Engineering<span data-i18n="expertise.ai.title">分析工具与构建发布</span></h3></div><p data-i18n="expertise.ai.body">用 Python 和 ADB 批量处理内存快照，通过 Jenkins 构建并分发调试包。跨仓库排查时，借助 Codex 和 Claude Code 阅读代码，再对照实际依赖版本和设备日志核实。</p><div class="expertise-tags"><span>Codex / Claude Code</span><span>MCP / OpenSpec</span><span>Jenkins</span></div></div>
       </div>
     </section>
@@ -199,7 +227,7 @@
     <h2 id="dialog-title"></h2>
     <p class="dialog-summary" id="dialog-summary"></p>
     <div class="dialog-content" id="dialog-content"></div>
-    <div class="dialog-footer"><a href="mailto:weihongwei0586@gmail.com" data-i18n="dialog.contact">邮件交流</a></div>
+    <div class="dialog-footer"><button type="button" class="return-projects" data-i18n="dialog.back">返回作品集</button><a href="mailto:weihongwei0586@gmail.com" data-i18n="dialog.contact">邮件交流</a></div>
   </dialog>
 </body>
 </html>

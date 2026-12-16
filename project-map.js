@@ -27,6 +27,10 @@
       color: '#ffc582',
       points: [start, [185, 287], [260, 331], [320, 338], [374, 308], [423, 354]],
     },
+    charging: {
+      color: '#b3ed87',
+      points: [start, [130, 279], [173, 225], [146, 182]],
+    },
   };
   let activeRoute = 'android';
   let routeFrame = 0;
